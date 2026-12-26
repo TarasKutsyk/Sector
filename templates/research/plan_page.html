@@ -5,40 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan: NAME</title>
 <!--
+  STANDARD: write every section and delta to the chat standard (style_main.md, "Pages the owner reads"): step by step, bullets and lists (two levels at most), diagrams in the diagram block or inline SVG, small tables only; no walls of text, no raw artifact tables pasted whole. MANDATORY: every internal term (cell, item, gate and metric names, jargon) is defined in the text at its first mention, in parentheses or in a short clause, the way a good textbook does; a hover (abbr with a title attribute) is only a reminder for a term defined much earlier that the reader may have forgotten, and is used rarely; formulas in LaTeX (KaTeX below); depth in details/summary blocks; comparisons in .pair panels; render the page in a headless browser and look before delivering.
+  NOTE: this comment names elements without angle brackets on purpose (main, style, div.delta.run). A script that copies the template by splitting at a tag must find the real one, never a mention inside this comment.
   PLAN PAGE TEMPLATE (research mode). The page is the plan; the Markdown stub next to it is only a pointer.
   Provenance ink, the whole point of this shape:
     plain text          discussed and decided by the owner
-    <span class="a">    GREEN: the agent proposed it with a recommended answer and the owner accepted it as offered
-    <span class="n">    AMBER: new in this page, the owner sees it here for the first time
-  Mark sentences or whole blocks (class on a <p>, <li>, <div>). The share tag on every section is computed from the marks on load.
+    span.a        GREEN BACKGROUND: the agent proposed it with a recommended answer and the owner accepted it as offered
+    span.n        AMBER BACKGROUND: new in this page, the owner sees it here for the first time
+    Marks are background tints and the text stays ink; never mark text by its font colour.
+  Mark sentences or whole blocks (class on a p, li or div element). The share tag on every section is computed from the marks on load.
   Every walkthrough section has: a number and title, a "what this does" line or small diagram, the content, and, if the section defines
-  a metric or an instrument, an .expect box: "an honest input must give X; check: <command>". Do not spam .expect: key metrics only.
-  Palette: both themes in one page with a switch (top-right). Dark by default (the starmap's night-blue look: navy ground, nebula glow, neutral text); light (warm white) when setup saved data-theme="light" on <html>. The reader can flip it anytime; the choice is remembered per browser. Adapt the tokens if your sector's style pack differs.
-  Publishing (only if your agent has a page-publishing tool, such as Claude's Artifact tool): the tool wraps the file itself, so publish a copy holding only <title>, <style> and <main> (no doctype/html/head/body);
+  a metric or an instrument, an .expect box: "an honest input must give X; check: COMMAND". Do not spam .expect: key metrics only.
+  Palette: both themes in one page with a switch (top-right). Light (warm white) by default, set on :root so it survives the publish copy dropping the html element (owner's choice); dark (the starmap's night-blue look: navy ground, nebula glow in the side margins only, neutral text) via data-theme="dark". The reader can flip it anytime; the choice is remembered per browser. Adapt the tokens if your sector's style pack differs.
+  Publishing (only if your agent has a page-publishing tool, such as Claude's Artifact tool): the tool wraps the file itself, so publish a copy holding only the title, style and main elements (no doctype/html/head/body), made by python <package>/templates/publish_copy.py (<package> = tools/sector or tools/starmap) PAGE OUT [local_img=published_img ...] (it also inlines the KaTeX stylesheet, which the viewer would block);
   the file under plans/ keeps the full document so it opens locally.
 -->
 <style>
-/* both themes live in every page: dark by default, light when <html data-theme="light">; the switch (top-right) flips them */
-:root { color-scheme:dark;
-        --ground:#05070f; --panel:#0b1020; --panel-2:#141b33; --ink:#e6e8ec; --bright:#f5f6f8;
-        --hairline:#1d2644; --hairline-2:#2b3760; --accent:#f5f6f8; --graphite:#a9b0bc; --ash:#7988b6;
-        --agreed:#9fd982; --new:#f5c563; --new-panel:#2e2b2a;
-        --amber:#f5c563; --amber-panel:#2e2b2a; --amber-line:#72603d;
-        --red:#ff9a8b; --red-panel:#261f2c; --red-line:#684449;
-        --good:#9fd982; --good-panel:#111a2e; --good-line:#3d5441;
-        --info:#8ab4ff; --info-panel:#182036; --info-line:#36486c; --link:#8ab4ff; }
-:root[data-theme="light"] { --ground:#fcf2d8; --panel:#fffcf3; --ink:#2b2a26; --hairline:#e3ddcf; --accent:#3e6b1b; --graphite:#6b665b; --amber:#bc450e; --amber-panel:#fbe9dc; --red:#b83a2e; --red-panel:#f8e8e4; --good:#4a7c1f; --good-panel:#f4fcda; --good-line:#b3c8a1; --info-panel:#ecf5fe; --info-line:#a9d1f8; --bright:var(--accent); --panel-2:#f8f0dd; --hairline-2:#e3ddcf; --link:#0971d2; --agreed:#3e6b1b; }
+/* both themes live in every page: light by default (owner-set, on :root so it survives the publish copy dropping <html>), dark when <html data-theme="dark">; the switch (top-right) flips them */
+:root { color-scheme:light; --ground:#fcf2d8; --panel:#fffcf3; --panel-2:#f8f0dd; --ink:#131313; --bright:var(--accent); --hairline:#e3ddcf; --hairline-2:#e3ddcf; --accent:#3e6b1b; --graphite:#6b665b; --ash:#7988b6; --agreed:#3e6b1b; --new:#f5c563; --new-panel:#2e2b2a; --amber:#bc450e; --amber-panel:#fbe9dc; --amber-line:#eab79c; --red:#b83a2e; --red-panel:#f8e8e4; --red-line:#e9bcb4; --good:#4a7c1f; --good-panel:#f4fcda; --good-line:#b3c8a1; --info:#0971d2; --info-panel:#ecf5fe; --info-line:#a9d1f8; --link:#0971d2; --agreed-bg:#e2efd0; --new-bg:#fce5d5; }
+:root[data-theme="dark"] { color-scheme:dark;
+        --ground:#05070f; --panel:#090c17; --panel-2:#111729; --ink:#eef0f4; --bright:#ffffff;
+        --hairline:#222b47; --hairline-2:#313d66; --accent:#ffffff; --graphite:#bcc3d0; --ash:#7988b6;
+        --agreed:#a9e38c; --new:#ffcf6b; --new-panel:#1c1708;
+        --amber:#ffcf6b; --amber-panel:#1c1708; --amber-line:#8a6f2c;
+        --red:#ffa193; --red-panel:#1e1016; --red-line:#8a4750;
+        --good:#a9e38c; --good-panel:#0c1a12; --good-line:#3f6a45;
+        --info:#93bbff; --info-panel:#0c1730; --info-line:#3d5796; --link:#93bbff; --agreed-bg:#10341c; --new-bg:#3a2700; }
 body { background:var(--ground); color:var(--ink); font-family:"Segoe UI", system-ui, sans-serif; font-size:16px; line-height:1.55; margin:0; }
 main { max-width:920px; margin:0 auto; padding:32px 24px 64px; }
 h1 { color:var(--accent); font-size:28px; margin:0 0 4px; }
 h2 { color:var(--accent); font-size:21px; margin:36px 0 10px; border-bottom:1px solid var(--hairline); padding-bottom:4px; }
 p { margin:10px 0; }
 .sub { color:var(--graphite); margin-bottom:18px; }
-.a { color:var(--agreed); }
-.n { color:var(--amber); }
 .legend { display:flex; gap:18px; flex-wrap:wrap; font-size:14.5px; margin:8px 0 20px; }
-.legend span::before { content:"■ "; }
-.legend .a::before { color:var(--agreed); } .legend .n::before { color:var(--amber); } .legend .i::before { color:var(--ink); }
 .total { font-weight:600; }
 .step { background:var(--panel); border:1px solid var(--hairline); border-radius:6px; padding:14px 18px; margin:14px 0; }
 .step-head { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; }
@@ -69,27 +68,55 @@ th { background:var(--panel-2); }
 .delta.confess { border-left-color:var(--red); } .delta.hi { border-left-color:var(--good); }
 .note { border:1px solid var(--hairline); border-left:3px solid var(--good); border-radius:6px; }
 figure svg { border-color:var(--hairline-2); fill:var(--ink); }
-/* ---- dark only: the starmap's night-blue ground and nebula glow (magenta, violet, rust) ---- */
-:root:not([data-theme="light"]) body { background:linear-gradient(#05070f, #0a0d1c); background-attachment:fixed; }
-:root:not([data-theme="light"]) body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.62;
+/* ---- dark only: the starmap's night-blue ground and nebula glow (magenta, violet, rust); the glow is masked out behind the reading column and fades in toward the window edges, so nothing sits behind text ---- */
+:root[data-theme="dark"] body { background:linear-gradient(#05070f, #0a0d1c); background-attachment:fixed; }
+:root[data-theme="dark"] body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.62;
+  -webkit-mask-image:linear-gradient(90deg, #000, transparent calc(50% - 500px), transparent calc(50% + 500px), #000); mask-image:linear-gradient(90deg, #000, transparent calc(50% - 500px), transparent calc(50% + 500px), #000);
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'><defs><filter id='f0' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.0035' numOctaves='5' seed='23'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.54 0 0 0 -0.66'/><feComposite in='SourceGraphic' operator='in'/></filter><radialGradient id='g0'><stop offset='0' stop-color='white'/><stop offset='1' stop-color='white' stop-opacity='0'/></radialGradient><mask id='m0'><ellipse cx='256' cy='300' rx='496' ry='360' fill='url(%23g0)'/></mask><filter id='f1' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.0035' numOctaves='5' seed='11'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.20 0 0 0 -0.95'/><feComposite in='SourceGraphic' operator='in'/></filter><radialGradient id='g1'><stop offset='0' stop-color='white'/><stop offset='1' stop-color='white' stop-opacity='0'/></radialGradient><mask id='m1'><ellipse cx='800' cy='420' rx='624' ry='430' fill='url(%23g1)'/></mask><filter id='f2' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.0035' numOctaves='5' seed='37'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.87 0 0 0 -0.81'/><feComposite in='SourceGraphic' operator='in'/></filter><radialGradient id='g2'><stop offset='0' stop-color='white'/><stop offset='1' stop-color='white' stop-opacity='0'/></radialGradient><mask id='m2'><ellipse cx='1376' cy='200' rx='464' ry='340' fill='url(%23g2)'/></mask></defs><g transform='rotate(-20 256 300)' mask='url(%23m0)'><ellipse cx='256' cy='300' rx='496' ry='360' fill='%23a05a8a' opacity='.22'/><rect x='-240' y='-60' width='992' height='720' fill='%23a05a8a' filter='url(%23f0)'/></g><g transform='rotate(32 800 420)' mask='url(%23m1)'><ellipse cx='800' cy='420' rx='624' ry='430' fill='%238650c1' opacity='.22'/><rect x='176' y='-10' width='1248' height='860' fill='%238650c1' filter='url(%23f1)'/></g><g transform='rotate(11 1376 200)' mask='url(%23m2)'><ellipse cx='1376' cy='200' rx='464' ry='340' fill='%23b06a4a' opacity='.22'/><rect x='912' y='-140' width='928' height='680' fill='%23b06a4a' filter='url(%23f2)'/></g></svg>") center / cover no-repeat; }
-:root:not([data-theme="light"]) main { position:relative; }
-:root:not([data-theme="light"]) ::selection { background:#2b3f7a; color:#fff; }
-:root:not([data-theme="light"]) .step, :root:not([data-theme="light"]) .index, :root:not([data-theme="light"]) .verdict { box-shadow:inset 0 1px 0 rgba(160,185,255,.05), 0 10px 30px rgba(0,0,0,.35); }
-:root:not([data-theme="light"]) .verdict { border-left-color:var(--info); }
-:root:not([data-theme="light"]) .index .t, :root:not([data-theme="light"]) .expect .t, :root:not([data-theme="light"]) .verdict b, :root:not([data-theme="light"]) .delta .t { color:var(--bright); }
-:root:not([data-theme="light"]) .index a { color:var(--ink); text-decoration-color:rgba(138,180,255,.45); }
-:root:not([data-theme="light"]) .diagram, :root:not([data-theme="light"]) .txt { background:#070a16; border-color:var(--hairline-2); }
+:root[data-theme="dark"] main { position:relative; }
+:root[data-theme="dark"] ::selection { background:#2b3f7a; color:#fff; }
+:root[data-theme="dark"] .step, :root[data-theme="dark"] .index, :root[data-theme="dark"] .verdict { box-shadow:inset 0 1px 0 rgba(160,185,255,.05), 0 10px 30px rgba(0,0,0,.35); }
+:root[data-theme="dark"] .verdict { border-left-color:var(--info); }
+:root[data-theme="dark"] .index .t, :root[data-theme="dark"] .expect .t, :root[data-theme="dark"] .verdict b, :root[data-theme="dark"] .delta .t { color:var(--bright); }
+:root[data-theme="dark"] .index a { color:var(--ink); text-decoration-color:rgba(138,180,255,.45); }
+:root[data-theme="dark"] .diagram, :root[data-theme="dark"] .txt { background:#070a16; border-color:var(--hairline-2); }
+/* code chips: a neutral translucent chip reads on every tint and panel */
+:root[data-theme="dark"] code { background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.16); }
 /* raster plots: invert lightness, rotate hue back, so every series keeps its hue and the in-image legend stays true */
-:root:not([data-theme="light"]) img.fig { filter:invert(.9) hue-rotate(180deg) saturate(1.15); }
+:root[data-theme="dark"] img.fig { filter:invert(.9) hue-rotate(180deg) saturate(1.15); }
 /* theme switch, top-right: the theme this file was saved with is the default; a click flips it (remembered per browser) */
 .theme-switch { position:fixed; top:14px; right:16px; z-index:10; font:13px "Segoe UI", system-ui, sans-serif; color:var(--graphite); background:var(--panel); border:1px solid var(--hairline-2); border-radius:999px; padding:4px 12px; cursor:pointer; }
 .theme-switch:hover { color:var(--ink); }
+/* ---- chat standard: collapsible depth, side-by-side panels, hover terms, formulas ---- */
+details { background:var(--panel); border:1px solid var(--hairline-2); border-radius:6px; padding:6px 12px; margin:10px 0; }
+details > summary { cursor:pointer; color:var(--graphite); font-size:14.5px; }
+details[open] > summary { margin-bottom:6px; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0; }
+.pair > div { background:var(--panel); border:1px solid var(--hairline-2); border-radius:6px; padding:8px 12px; min-width:0; }
+.pair > div > .h { font-weight:600; color:var(--bright); margin-bottom:4px; }
+@media (max-width:700px) { .pair { grid-template-columns:1fr; } }
+abbr[title] { text-decoration:underline dotted; text-underline-offset:3px; cursor:help; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+/* provenance marks: a background tint by default, the text stays ink (style_visual.md, "Marking text"); the marks switch shows them as coloured text instead */
+/* marks switch: data-marks="text" on <html> turns every mark into coloured words on no background */
+:root[data-marks="text"] .a, :root[data-marks="text"] .diagram.a, :root[data-marks="text"] .expect.a { background:none; color:var(--agreed); }
+:root[data-marks="text"] .n, :root[data-marks="text"] .diagram.n, :root[data-marks="text"] .expect.n { background:none; color:var(--amber); }
+:root[data-marks="text"] span.a, :root[data-marks="text"] span.n, :root[data-marks="text"] b.a, :root[data-marks="text"] b.n { padding:0; }
+:root[data-marks="text"] .legend span.a, :root[data-marks="text"] .legend span.n { padding:1px 0; }
+.switches { position:fixed; top:14px; right:16px; z-index:10; display:flex; gap:8px; }
+.switches .theme-switch { position:static; }
+.marks-switch { font:13px "Segoe UI", system-ui, sans-serif; color:var(--graphite); background:var(--panel); border:1px solid var(--hairline-2); border-radius:999px; padding:4px 12px; cursor:pointer; }
+.marks-switch:hover { color:var(--ink); }
+.a, .diagram.a, .expect.a, :root[data-theme="dark"] .diagram.a { background:var(--agreed-bg); }
+.n, .diagram.n, .expect.n, :root[data-theme="dark"] .diagram.n { background:var(--new-bg); }
+span.a, span.n, b.a, b.n { border-radius:3px; padding:1px 3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+ol.a, ol.n, ul.a, ul.n { border-radius:6px; padding-top:4px; padding-bottom:4px; }
+.legend span { padding:1px 8px; border-radius:3px; }
 </style>
 </head>
 <body>
 <main>
-<button class="theme-switch" type="button"></button>
+<div class="switches"><button class="marks-switch" type="button"></button><button class="theme-switch" type="button"></button></div>
 <h1>Plan: NAME</h1>
 <p class="sub">Branch NAME · YYYY-MM-DD · status: draft until the owner says frozen · artifact: (URL if published)</p>
 <div class="legend"><span class="i">discussed and decided by the owner</span><span class="a">proposed by the agent, accepted as offered</span><span class="n">new in this page, first seen here</span><span class="total" id="total"></span></div>
@@ -98,7 +125,7 @@ figure svg { border-color:var(--hairline-2); fill:var(--ink); }
 <p>Mode, goal file and its priority, the spec, the env constraint that matters, the lens. Each item by path with one line on what it implies for this plan. Suspected stale or missing context flagged here.</p>
 
 <h2>Planned implementation walkthrough</h2>
-<p class="sub">The body of the plan. Read it top to bottom; the share tag on each section says how much of it you have not seen before. Green and amber text is where your attention goes first.</p>
+<p class="sub">The body of the plan. Read it top to bottom; the share tag on each section says how much of it you have not seen before. Text on a green or amber background is where your attention goes first.</p>
 
 <section class="step">
   <div class="step-head"><h3>1. Section title</h3><span class="share"></span></div>
@@ -106,7 +133,7 @@ figure svg { border-color:var(--hairline-2); fill:var(--ink); }
   <div class="diagram">input ──▶ this stage ──▶ what comes out
               │
               └─ the one decision point inside it</div>
-  <p>Content decided in discussion reads in plain ink. <span class="a">A sentence the agent proposed and the owner accepted as offered reads in green.</span> <span class="n">A sentence that appears here for the first time reads in amber, and the reader knows to slow down.</span></p>
+  <p>Content decided in discussion reads in plain ink. <span class="a">A sentence the agent proposed and the owner accepted as offered sits on a green background.</span> <span class="n">A sentence that appears here for the first time sits on an amber background, and the reader knows to slow down.</span></p>
   <div class="expect"><div class="t">What an honest input must give</div>If this section defines a metric or an instrument, state the invariant: e.g. "for the reference implementation, reported ÷ true is 1 within δ". Check: <code>the command that prints it</code>. The execution runs it and the report shows the number.</div>
 </section>
 
@@ -122,14 +149,14 @@ figure svg { border-color:var(--hairline-2); fill:var(--ink); }
 </section>
 
 <h2>Goal &amp; gates</h2>
-<p>Success in one sentence, tied to the goal file. Then the gates, the only sanctioned stops, with what happens when each is unmet. Cut instructions appear here only if the owner gave them.</p>
+<p>Success in one sentence, tied to the goal file. Then the gates, with what happens when each is unmet: by default fix and iterate until the condition holds; a gate stops the work only where the owner said so. Each gate names the condition it protects in words; its numbers are rough signals unless the owner set them, and it is resolved against its condition, never against the bare number. Cut instructions appear here only if the owner gave them.</p>
 <table>
-<tr><th>gate</th><th>rule, declared before results</th><th>if unmet</th></tr>
+<tr><th>gate</th><th>condition it protects, declared before results (numbers: rough signals unless owner-set)</th><th>if unmet</th></tr>
 <tr><td>G-…</td><td>…</td><td>…</td></tr>
 </table>
 
 <h2>Workflow</h2>
-<p><b>Mode:</b> solo | orchestrated, as the interview settled; the build follows <code>workflow/solo.md</code> or <code>workflow/orchestrated.md</code> from the core context dir.</p>
+<p><b>Mode:</b> solo | orchestrated, as the interview settled; the build follows <code>workflow/solo.md</code> or <code>workflow/orchestrator.md</code> from the core context dir.</p>
 <div class="diagram">Phase 0 … ──▶ Phase 1 … ──▶ Phase 2 …  (one line per phase, the entrypoint and the artifact it saves)</div>
 <div class="note"><span class="k">Env.</span> The constraint that matters for this run: machine, paths, what must never run concurrently, where results are saved and where they must not be.</div>
 <div class="note"><span class="k">Agents.</span> Whether subagents may be spawned at all, how many at a time, of which type, for which steps, and what they may never do (e.g. author the key artifact).</div>
@@ -148,6 +175,10 @@ figure svg { border-color:var(--hairline-2); fill:var(--ink); }
   <li><code>artifacts/&lt;name&gt;/&lt;…&gt;</code>: …</li>
 </ul>
 
+<!-- LaTeX: display $$ ... $$ or \[ ... \], inline \( ... \); a single dollar sign is not a delimiter. Publish copies come from <package>/templates/publish_copy.py (<package> = tools/sector or tools/starmap), which inlines this stylesheet with its fonts (the artifact viewer blocks CDN stylesheets, and without it every formula shows twice). Inside main so it survives the publish copy. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('main'), {delimiters:[{left:'$$', right:'$$', display:true}, {left:'\\[', right:'\\]', display:true}, {left:'\\(', right:'\\)', display:false}], throwOnError:false})"></script>
 <script>
 // Agent-filled share per section, from the provenance marks. Honour-system on the marking side; arithmetic on this side.
 (function () {
@@ -167,19 +198,36 @@ figure svg { border-color:var(--hairline-2); fill:var(--ink); }
 })();
 </script>
 <script>
-/* Theme switch. The <html data-theme> this file was saved with is the owner's default (none = dark);
+/* Theme switch. The <html data-theme> this file was saved with is the owner's default (none = light);
    a click flips it, and the choice is remembered for every Sector page opened in this browser. */
 (() => {
   const root = document.documentElement, btn = document.querySelector(".theme-switch");
   const apply = (t) => {
-    if (t === "light") root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
+    root.setAttribute("data-theme", t);
     btn.textContent = t === "light" ? "☾ Dark" : "☀ Light";
   };
-  apply(localStorage.getItem("sector-theme") || root.getAttribute("data-theme") || "dark");
+  let saved = null; try { saved = localStorage.getItem("sector-theme"); } catch (e) {}
+  apply(saved || root.getAttribute("data-theme") || "light");
   btn.onclick = () => {
-    const t = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    localStorage.setItem("sector-theme", t);
+    const t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    try { localStorage.setItem("sector-theme", t); } catch (e) {}
     apply(t);
+    showMarks();
+  };
+
+  /* Marks switch: highlight (tint) or coloured text. A saved choice wins on every Sector page; with none, marks follow the theme (dark: text, light: tint). */
+  const mbtn = document.querySelector(".marks-switch");
+  let savedMarks = null; try { savedMarks = localStorage.getItem("sector-marks"); } catch (e) {}
+  const showMarks = () => {
+    const m = savedMarks || (root.getAttribute("data-theme") === "dark" ? "text" : "tint");
+    root.setAttribute("data-marks", m);
+    if (mbtn) mbtn.textContent = m === "text" ? "Highlight marks" : "Colour marks";
+  };
+  showMarks();
+  if (mbtn) mbtn.onclick = () => {
+    savedMarks = root.getAttribute("data-marks") === "text" ? "tint" : "text";
+    try { localStorage.setItem("sector-marks", savedMarks); } catch (e) {}
+    showMarks();
   };
 })();
 </script>

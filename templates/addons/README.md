@@ -14,11 +14,12 @@ Choose what sounds useful:
 | Improve the structure, with me as the designer | [Refactor Court](games/refactor_court.md) | at a milestone, or when a file has grown |
 | Write the key piece myself | [Queen's Move](games/queens_move.md) | during planning, so the piece can be reserved |
 | Ensure I understood something fully and correctly | [Check My Summary](games/check_my_summary.md) | after a lesson, a hunt, or a big planning session |
+| Get unstuck on one point by reaching the answer myself | [Arrive Yourself](games/arrive_yourself.md) | whenever I say I don't get why something works |
 | Learn something first | [Lesson](lessons/lesson.md) / [walkthrough](lessons/linear_walkthrough.md) | any time |
 
 **Everything here is customizable.** Each game is a short template your agent follows, and every rule in it is yours to change: when it is played, how it is scored, what counts, how long it takes. What follows are only defaults; the "good moment" column is only when your agent offers each one, until you tell it otherwise.
 
-The games differ mostly in who does the explaining: in Sabotage Hunt the agent explains and you catch the errors; in Quiz the agent asks and you answer from the code; in Check My Summary you explain and the agent grades.
+The games differ mostly in who does the explaining: in Sabotage Hunt the agent explains and you catch the errors; in Quiz the agent asks and you answer from the code; in Check My Summary you explain and the agent grades; in Arrive Yourself the agent asks a chain of questions and you derive the answer.
 
 Check My Summary and lessons work on their own. The other games lean on the plan → build → report loop: they need a plan, a report or a walkthrough to play on.
 
@@ -110,3 +111,17 @@ Agree the target: a plan, a module, a report or the whole system
 ```
 
 Template: [games/check_my_summary.md](games/check_my_summary.md)
+
+## Arrive Yourself
+
+Stuck on one point? Reach the answer yourself through a few precise questions.
+
+```text
+Agent starts one step before what blocks you, not from scratch
+        -> one question per turn, answerable from what you already know
+        -> you answer; agent confirms or corrects, then asks the next
+        -> you state the conclusion in your own words
+        -> agent adds only the refinements and limits you missed
+```
+
+Template: [games/arrive_yourself.md](games/arrive_yourself.md)

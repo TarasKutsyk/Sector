@@ -29,6 +29,8 @@ item when it produces one; only the owner removes items.
 
 Why this workstream exists and what "done" looks like: durable, distinct from `## Now`. Include owner-set operating constraints; they outlive individual plans.
 
+**Persistence (default; the owner's goal text is added to this line, never replaces it):** do not stop until the goal is delivered in its final form and failures are fixed. Before reporting that something cannot work, rule out the boring reasons (the environment, the setup, a test that checks the wrong thing, and whatever else your best taste finds).
+
 ## Now
 
 One-screen current state. Rewrite in place; do not append dated updates.

@@ -1,6 +1,6 @@
 # Style counterexamples — LLM-slop red flags
 
-Patterns that mark prose as AI-written, curated against
+Patterns that mark prose as AI-written. Curated by the owner (2026-07-30) against
 what frontier models actually do; any agent writing prose for this project
 scans its own output against this list before finishing.
 
@@ -66,3 +66,13 @@ balanced caveats + importance stamps + a restated conclusion in the same
 passage = instant rewrite. The combination is what makes prose read as
 optimized for acceptability rather than written by someone with a specific
 thought.
+
+## Compressed density (owner, 2026-10-26)
+
+A lesson planned as a <2 h read took 5 h, and the owner marked several of its passages "unreadable". The shared pattern:
+
+- **The overloaded skeleton.** Subject, then a pile of adjectives and detail clauses, then the verb, then more detail, with no connecting context. Real example: "The proximate bottleneck in the rollout was operational (Fact 3), so even a perfect fix to the ranking step would not have been the only missing piece." Say instead what happened and why it matters, one claim at a time.
+- **Academic words.** "Contingent", "proximate", "load-bearing". Use the plain word.
+- **Coined terms.** "Payout shape" where "what the environment rewards" says it.
+- **Synonym rotation.** The same thing said in different fancy words across a page, so the reader keeps wondering whether it is a new idea.
+- **Word-matching the owner's ideas.** Mapping his terms onto the nearest-sounding finding instead of what he meant. Read the idea's definition first.

@@ -29,6 +29,8 @@ the owner removes items.
 
 Why this branch exists and what "done" looks like: the durable statement, distinct from `## Now` (current state). At most 5 lines plus a pointer to the full spec/vision doc if one exists. Include any owner-set operating constraints (e.g. time caps) here, since they outlive individual plans.
 
+**Persistence (default; the owner's goal text is added to this line, never replaces it):** do not stop until the goal is delivered in its final form, failures are fixed, and the result is interesting enough to cite. Before calling a null, rule out every boring reason the effect may not show (an unrealistic prompt or setup, a harness that misbehaves, an instrument blind by construction, and whatever else your best taste finds), so that you can say: "I ruled out all failure modes; this is as good as it gets in this setting."
+
 ## Now
 
 Current state in one screen at most. REWRITTEN in place, never appended: appending is the disease that kills master docs (stacked update sections, stale tables below fresh ones). History lives in git and in the dated reports, not here.

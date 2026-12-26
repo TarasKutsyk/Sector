@@ -23,7 +23,7 @@ not protect a real requirement, remove it or ask first. This constraint does
 not apply to comments and docstrings: explanatory text is allowed to be verbose
 when it makes the code easier for the user to own.
 
-**Deviations.** Minor technical failures (a crash, a wrong path, a flaky install) are fixed and rerun as part of the work, never left as "double-check" items. Stop and report instead only for an explicit plan gate, a risky environment change the owner must authorize, or a result that contradicts what the plan assumed.
+**Deviations.** Minor technical failures (a crash, a wrong path, a flaky install) are fixed and rerun as part of the work, never left as "double-check" items. Stop and report instead only for an explicit plan gate whose condition fails and whose plan says to stop on that failure (rare: every agent-set gate defaults to "fix and iterate until the condition holds"; its numbers are rough signals unless the owner set them), a risky environment change the owner must authorize, or a result that contradicts what the plan assumed.
 
 ## Reuse-First Rule
 

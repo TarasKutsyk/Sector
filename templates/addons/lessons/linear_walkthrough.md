@@ -14,7 +14,7 @@ Move through entry points, calls, transformations, decision points and outputs i
 
 ## Active reflection
 
-While reconstructing the flow, check each step against what came before. A mismatch between what the code does and what the names or comments claim, an unhandled input, an assumption that breaks elsewhere: say it inline, at the exact step where it becomes visible, the way a colleague would. It is fine to pivot back a sentence later when the alarm turns out false; the reasoning still helps the reader. Never save these observations for the end. The walkthrough is the best chance to catch what a plain review misses.
+While reconstructing the flow, check each step against what came before. A mismatch between what the code does and what the names or comments claim, an unhandled input, an assumption that breaks elsewhere: say it inline, at the exact step where it becomes visible, the way a colleague would. The walkthrough is the best chance to catch what a plain review misses. But verify each concern first, don't waste the reader's time for false alarms, only those that can change the code's functionality in significant way, diverging from its plan's intent.
 
 ## Style
 

@@ -9,8 +9,9 @@ Agree three things with the owner, in one exchange:
 - **Scope**: what the page covers and what it leaves out.
 - **Prerequisites**: what the owner already knows, so the page starts at the right step and defines the rest.
 - **Goal**: what the owner should be able to do or judge after reading.
+- **Density**: an honest reading-time estimate for the detailed version, and always the option of a lighter, better-written version with fewer details. Writing rules: `style_main.md`, "Dense is not the same as compressed".
 
-The page looks like the plan and report pages: copy the `<style>` block, the fonts and the light/dark switch from the local `report_page.html`, including its `data-theme` if the owner chose light at setup. Do not ask about the look again.
+The page looks like the plan and report pages: copy the `<style>` block, the fonts and the light/dark switch from `report_page.html` (the package's `templates/<mode>/report_page.html`, or the repo's installed copy if it keeps one; light is the default there, on `:root`; add no `data-theme`). Do not ask about the look again.
 
 ## Shape of the page
 
@@ -20,6 +21,8 @@ The page looks like the plan and report pages: copy the `<style>` block, the fon
 4. **Check yourself.** Two to four questions the reader should now be able to answer, with the answers folded away.
 
 ## Rules
+
+- **Definitions in the text, not in hovers**: define every term at its first mention, in parentheses or in a short clause, the way a good textbook does. A hover is only a reminder for a term defined much earlier that the reader may have forgotten; use it rarely.
 
 - Source-grounded throughout: every claim about the code or the results points at where it lives. Nothing invented to fill a gap; a gap is named.
 - Figures where the mechanism is a flow or a structure; prose explains the figure, it never replaces it.

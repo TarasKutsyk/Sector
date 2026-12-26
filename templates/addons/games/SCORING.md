@@ -22,7 +22,7 @@ The score and how it was computed; the weight of the delta; PR or not, with the 
 
 ## Shared rules
 
-- Never report a negative score: floor the final result at zero. Quiz, Queen's Move and Check My Summary are capped at 100.
+- Never report a negative score: floor the final result at zero. Quiz, Queen's Move, Check My Summary and Arrive Yourself are capped at 100.
 - Fix the questions, expected concepts and checks before play. Count each achievement once; a corrected concept restores its point rather than adding another. In Court, each distinct owner decision earns its base point once; an original idea or caught conflict earns its stated bonus once.
 - If the denominator is zero (no planted errors, eligible questions, design decisions, checks or expected concepts), record `N/A` for score and PR, explain why, and exclude the row from record comparisons. This includes a Quiz where all questions were excluded. Do not manufacture a score or divide by zero.
 
@@ -33,3 +33,4 @@ The score and how it was computed; the weight of the delta; PR or not, with the 
 - **Refactor Court**: one point per decision in the final design the owner made, two per idea of the owner's own that survived the conflict check, two per conflict the owner caught before the agent did. Divide by the number of decisions in the final design, times 100.
 - **Queen's Move**: checks passed divided by checks, times 100; minus 10 per hint opened; 0 if the solution was revealed before the checks passed.
 - **Check My Summary**: one point per expected concept the owner named correctly, minus one per wrong claim, minus 1/2 per a mixed-up, second order detail; a correct answer to the follow-up question restores its point. Divide by the number of expected concepts, times 100.
+- **Arrive Yourself**: roughly, the share of intermediate answers the owner got right: one point per right answer, half a point per partly right one. Divide by the number of questions asked, times 100. Weight: the number of questions asked.
